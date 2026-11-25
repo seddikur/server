@@ -10,6 +10,7 @@ use app\widgets\Alert;
 use yii\helpers\Html;
 
 AdminAsset::register($this);
+$this->registerCsrfMetaTags();
 $this->registerMetaTag(['charset' => Yii::$app->charset], 'charset');
 $this->registerMetaTag([
     'name' => 'viewport',

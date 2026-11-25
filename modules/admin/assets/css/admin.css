@@ -557,6 +557,11 @@
     width: 100%;
 }
 
+.admin-crud-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
 .admin-crud-action-btn {
     display: inline-flex;
     align-items: center;

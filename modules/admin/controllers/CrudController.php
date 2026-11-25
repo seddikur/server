@@ -201,17 +201,17 @@ abstract class CrudController extends AdminController
                         'aria-label' => 'Изменить',
                     ],
                 ),
-                'delete' => static fn ($url, ...$extra): string => Html::a(
-                    '<i class="material-symbols-rounded" aria-hidden="true">delete</i>',
-                    $url,
-                    [
-                        'class' => 'btn admin-crud-action-btn admin-crud-btn-delete btn-sm',
-                        'title' => 'Удалить',
-                        'aria-label' => 'Удалить',
-                        'data-method' => 'post',
-                        'data-confirm' => 'Удалить эту запись?',
-                    ],
-                ),
+                'delete' => static fn ($url, ...$extra): string => Html::beginForm($url, 'post', ['class' => 'admin-crud-delete-form'])
+                    . Html::submitButton(
+                        '<i class="material-symbols-rounded" aria-hidden="true">delete</i>',
+                        [
+                            'class' => 'btn admin-crud-action-btn admin-crud-btn-delete btn-sm',
+                            'title' => 'Удалить',
+                            'aria-label' => 'Удалить',
+                            'data-confirm' => 'Удалить эту запись?',
+                        ],
+                    )
+                    . Html::endForm(),
             ],
         ];
     }

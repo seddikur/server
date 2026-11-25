@@ -18,11 +18,12 @@ YiiAsset::register($this);
         <div class="d-flex gap-2">
             <?= Html::a('К списку', ['index'], ['class' => 'btn admin-btn-secondary']) ?>
             <?= Html::a('Изменить', ['update', 'id' => $model->getPrimaryKey()], ['class' => 'btn admin-btn-primary']) ?>
-            <?= Html::a('Удалить', ['delete', 'id' => $model->getPrimaryKey()], [
+            <?= Html::beginForm(['delete', 'id' => $model->getPrimaryKey()], 'post', ['class' => 'd-inline']) ?>
+            <?= Html::submitButton('Удалить', [
                 'class' => 'btn admin-btn-danger',
-                'data-method' => 'post',
                 'data-confirm' => 'Удалить эту запись?',
             ]) ?>
+            <?= Html::endForm() ?>
         </div>
     </div>
 
