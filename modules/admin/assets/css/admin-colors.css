@@ -1,0 +1,60 @@
+/*!
+ * Цвета и тени админ-панели — светлая Clear Card-Based палитра.
+ * Зелёный акцент — в основном на primary-кнопках.
+ */
+.admin-layout {
+    --admin-color-surface: #fff;
+    --admin-color-muted-bg: #f8fafc;
+    --admin-color-surface-hover: #f1f5f9;
+    --admin-color-border: #e2e8f0;
+    --admin-color-text: #64748b;
+    --admin-color-text-strong: #334155;
+    --admin-color-nav-section: #94a3b8;
+    --admin-color-topbar-bg: var(--admin-color-surface);
+    --admin-color-md-dark: var(--admin-color-text-strong);
+    --admin-color-primary: #22c55e;
+    --admin-color-primary-hover: #16a34a;
+    --admin-color-btn-primary-text: #fff;
+    --admin-color-nav-active-bg: #f1f5f9;
+    --admin-color-nav-active-text: var(--admin-color-text-strong);
+    --admin-color-backdrop: rgba(15, 23, 42, .4);
+    --admin-color-nav-hover-bg: rgba(15, 23, 42, .05);
+    --admin-radius-card: 1rem;
+    --admin-radius-nav: .65rem;
+    --admin-shadow-topbar: 0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
+    --admin-shadow-sidenav: 0 1px 3px rgba(15, 23, 42, .06), 0 4px 12px rgba(15, 23, 42, .04);
+    --admin-shadow-sidenav-mobile: 0 8px 32px rgba(15, 23, 42, .12);
+    --admin-shadow-nav-active: none;
+    --admin-shadow-card: 0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
+    --admin-shadow-card-hover: 0 4px 16px rgba(15, 23, 42, .08);
+    --admin-color-link: var(--admin-color-text-strong);
+    --admin-color-link-hover: #1e293b;
+    --admin-color-focus-ring: rgba(15, 23, 42, .12);
+    --admin-color-danger: #ef4444;
+    --admin-color-danger-soft: #fee2e2;
+    --admin-color-action-view: #64748b;
+    --admin-color-action-view-bg: #f1f5f9;
+    --admin-color-action-view-border: #e2e8f0;
+    --admin-color-action-update: #f59e0b;
+    --admin-color-action-update-bg: #fef3c7;
+    --admin-color-action-update-border: rgba(245, 158, 11, .45);
+    --admin-color-action-delete: #ef4444;
+    --admin-color-action-delete-bg: #fee2e2;
+    --admin-color-action-delete-border: rgba(239, 68, 68, .45);
+}
+
+[data-bs-theme="dark"] .admin-layout {
+    --admin-color-surface: var(--bs-body-bg);
+    --admin-color-muted-bg: rgba(255, 255, 255, .04);
+    --admin-color-surface-hover: rgba(255, 255, 255, .06);
+    --admin-color-border: var(--bs-border-color);
+    --admin-color-text: var(--bs-secondary-color);
+    --admin-color-text-strong: var(--bs-body-color);
+    --admin-color-nav-section: var(--bs-secondary-color);
+    --admin-color-nav-active-bg: rgba(255, 255, 255, .06);
+    --admin-color-nav-active-text: var(--bs-body-color);
+    --admin-color-nav-link: var(--bs-body-color);
+    --admin-color-nav-hover-bg: rgba(255, 255, 255, .05);
+    --admin-shadow-card: 0 0 0 1px var(--bs-border-color), 0 2px 8px rgba(0, 0, 0, .2);
+    --admin-shadow-card-hover: 0 0 0 1px var(--bs-border-color), 0 8px 24px rgba(0, 0, 0, .28);
+}
