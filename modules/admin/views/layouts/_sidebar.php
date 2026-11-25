@@ -16,33 +16,28 @@ $navLinkClass = static function (array $item) use ($currentController, $currentM
     $moduleId = $item['moduleId'] ?? 'admin';
     $isActive = $currentController === $item['controller'] && $currentModuleId === $moduleId;
 
-    return 'nav-link ' . ($isActive ? 'active bg-gradient-dark text-white' : 'text-dark');
+    return 'nav-link' . ($isActive ? ' active' : '');
 };
 
 $items = Nav::items();
 ?>
-<aside
-    class="sidenav navbar navbar-vertical navbar-expand-xs border-radius-lg fixed-start ms-2 bg-white"
-    id="sidenav-main"
->
-    <div class="sidenav-header">
+<aside class="admin-sidenav-card" id="sidenav-main" aria-label="Навигация админ-панели">
+    <div class="admin-sidenav-card__header sidenav-header">
         <button type="button" class="admin-sidenav-close" id="iconSidenav" aria-label="Закрыть меню">
             <i class="material-symbols-rounded">close</i>
         </button>
-        <a class="navbar-brand px-4 py-3 m-0" href="<?= Yii::getAlias('@web/admin') ?>">
-            <span class="ms-1 text-sm text-dark fw-bold"><?= Html::encode(Yii::$app->name) ?></span>
+        <a class="admin-sidenav-brand" href="<?= Yii::getAlias('@web/admin') ?>">
+            <span class="admin-sidenav-brand__title"><?= Html::encode(Yii::$app->name) ?></span>
         </a>
     </div>
 
-    <hr class="horizontal dark mt-0 mb-2">
-
-    <div class="w-auto" id="sidenav-collapse-main">
+    <div class="admin-sidenav-card__body" id="sidenav-collapse-main">
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link <?= $currentController === 'default' && $currentModuleId === 'admin' ? 'active bg-gradient-dark text-white' : 'text-dark' ?>"
+                <a class="nav-link <?= $currentController === 'default' && $currentModuleId === 'admin' ? 'active' : '' ?>"
                    href="<?= Yii::getAlias('@web/admin') ?>">
-                    <i class="material-symbols-rounded opacity-5">dashboard</i>
-                    <span class="nav-link-text ms-1">Дашборд</span>
+                    <i class="material-symbols-rounded">dashboard</i>
+                    <span class="nav-link-text">Дашборд</span>
                 </a>
             </li>
 
@@ -56,23 +51,20 @@ $items = Nav::items();
                 <?php endif; ?>
                 <li class="nav-item">
                     <a class="<?= $navLinkClass($item) ?>" href="<?= \yii\helpers\Url::to($item['url']) ?>">
-                        <i class="material-symbols-rounded opacity-5"><?= Html::encode($item['icon']) ?></i>
-                        <span class="nav-link-text ms-1"><?= Html::encode($item['label']) ?></span>
+                        <i class="material-symbols-rounded"><?= Html::encode($item['icon']) ?></i>
+                        <span class="nav-link-text"><?= Html::encode($item['label']) ?></span>
                     </a>
                 </li>
             <?php endforeach; ?>
         </ul>
     </div>
 
-    <div class="sidenav-footer position-absolute w-100 bottom-0">
-        <div class="mx-3">
-            <?= Html::beginForm(['/admin/logout'], 'post', ['class' => 'w-100']) ?>
-            <?= Html::submitButton(
-                '<i class="material-symbols-rounded opacity-5 me-1">logout</i>Выход',
-                ['class' => 'btn bg-gradient-dark w-100 mb-3'],
-            ) ?>
-            <?= Html::endForm() ?>
-        </div>
+    <div class="admin-sidenav-card__footer sidenav-footer">
+        <?= Html::beginForm(['/admin/logout'], 'post', ['class' => 'w-100']) ?>
+        <?= Html::submitButton(
+            '<i class="material-symbols-rounded me-1">logout</i>Выход',
+            ['class' => 'btn admin-btn-logout w-100'],
+        ) ?>
+        <?= Html::endForm() ?>
     </div>
 </aside>
-

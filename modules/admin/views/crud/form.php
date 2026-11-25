@@ -14,10 +14,10 @@ use yii\bootstrap5\Html;
 <div class="admin-crud">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h4 mb-0"><?= Html::encode($this->title) ?></h1>
-        <?= Html::a('К списку', ['index'], ['class' => 'btn btn-outline-secondary']) ?>
+        <?= Html::a('К списку', ['index'], ['class' => 'btn admin-btn-secondary']) ?>
     </div>
 
-    <div class="card border-0 shadow-dark border-radius-lg">
+    <div class="admin-crud-card admin-ui-card">
         <div class="card-body">
             <?php $form = ActiveForm::begin(); ?>
             <?= $form->errorSummary($model) ?>
@@ -85,12 +85,12 @@ use yii\bootstrap5\Html;
             <div class="d-flex gap-2 mt-2">
                 <?= Html::submitButton(
                     $model->isNewRecord ? 'Создать' : 'Сохранить',
-                    ['class' => 'btn bg-gradient-dark'],
+                    ['class' => 'btn admin-btn-primary'],
                 ) ?>
                 <?= Html::a(
                     'Отмена',
                     $model->isNewRecord ? ['index'] : ['view', 'id' => $model->getPrimaryKey()],
-                    ['class' => 'btn btn-outline-secondary'],
+                    ['class' => 'btn admin-btn-secondary'],
                 ) ?>
             </div>
             <?php ActiveForm::end(); ?>

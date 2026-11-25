@@ -16,17 +16,17 @@ YiiAsset::register($this);
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h4 mb-0"><?= Html::encode($this->title) ?></h1>
         <div class="d-flex gap-2">
-            <?= Html::a('К списку', ['index'], ['class' => 'btn btn-outline-secondary']) ?>
-            <?= Html::a('Изменить', ['update', 'id' => $model->getPrimaryKey()], ['class' => 'btn bg-gradient-dark']) ?>
+            <?= Html::a('К списку', ['index'], ['class' => 'btn admin-btn-secondary']) ?>
+            <?= Html::a('Изменить', ['update', 'id' => $model->getPrimaryKey()], ['class' => 'btn admin-btn-primary']) ?>
             <?= Html::a('Удалить', ['delete', 'id' => $model->getPrimaryKey()], [
-                'class' => 'btn btn-outline-danger',
+                'class' => 'btn admin-btn-danger',
                 'data-method' => 'post',
                 'data-confirm' => 'Удалить эту запись?',
             ]) ?>
         </div>
     </div>
 
-    <div class="card border-0 shadow-dark border-radius-lg">
+    <div class="admin-crud-card admin-ui-card">
         <div class="card-body">
             <?= DetailView::widget([
                 'model' => $model,

@@ -177,27 +177,37 @@ abstract class CrudController extends AdminController
     {
         return [
             'class' => ActionColumn::class,
-            'template' => '{view} {update} {delete}',
-            'header' => '',
-            'contentOptions' => ['class' => 'text-end text-nowrap'],
+            'template' => '<div class="admin-crud-actions">{view}{update}{delete}</div>',
+            'header' => 'Действия',
+            'headerOptions' => ['class' => 'admin-crud-col-actions'],
+            'filterOptions' => ['class' => 'admin-crud-col-actions'],
+            'contentOptions' => ['class' => 'text-end admin-crud-col-actions'],
             'buttons' => [
                 'view' => static fn ($url, ...$extra): string => Html::a(
-                    '<i class="material-symbols-rounded">visibility</i>',
-                    $url,
-                    ['title' => 'Просмотр', 'aria-label' => 'Просмотр', 'class' => 'admin-crud-action'],
-                ),
-                'update' => static fn ($url, ...$extra): string => Html::a(
-                    '<i class="material-symbols-rounded">edit</i>',
-                    $url,
-                    ['title' => 'Изменить', 'aria-label' => 'Изменить', 'class' => 'admin-crud-action'],
-                ),
-                'delete' => static fn ($url, ...$extra): string => Html::a(
-                    '<i class="material-symbols-rounded">delete</i>',
+                    '<i class="material-symbols-rounded" aria-hidden="true">visibility</i>',
                     $url,
                     [
+                        'class' => 'btn admin-crud-action-btn admin-crud-btn-view btn-sm',
+                        'title' => 'Просмотр',
+                        'aria-label' => 'Просмотр',
+                    ],
+                ),
+                'update' => static fn ($url, ...$extra): string => Html::a(
+                    '<i class="material-symbols-rounded" aria-hidden="true">edit</i>',
+                    $url,
+                    [
+                        'class' => 'btn admin-crud-action-btn admin-crud-btn-update btn-sm',
+                        'title' => 'Изменить',
+                        'aria-label' => 'Изменить',
+                    ],
+                ),
+                'delete' => static fn ($url, ...$extra): string => Html::a(
+                    '<i class="material-symbols-rounded" aria-hidden="true">delete</i>',
+                    $url,
+                    [
+                        'class' => 'btn admin-crud-action-btn admin-crud-btn-delete btn-sm',
                         'title' => 'Удалить',
                         'aria-label' => 'Удалить',
-                        'class' => 'admin-crud-action text-danger',
                         'data-method' => 'post',
                         'data-confirm' => 'Удалить эту запись?',
                     ],

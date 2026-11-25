@@ -16,6 +16,7 @@ class AdminAsset extends AssetBundle
 
     /** @var list<string> */
     public $css = [
+        'css/admin-colors.css',
         'css/admin.css',
     ];
 

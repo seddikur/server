@@ -24,8 +24,8 @@ $isFullWidth = !empty($this->params['fullWidth']);
 $hasSidenav = !$isGuest && !$isFullWidth;
 
 $bodyClass = $hasSidenav
-    ? 'bg-body-tertiary admin-layout has-sidenav'
-    : 'd-flex flex-column h-100 bg-body-tertiary admin-layout';
+    ? 'admin-layout admin-layout--cards has-sidenav'
+    : 'd-flex flex-column h-100 admin-layout admin-layout--cards';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -44,10 +44,10 @@ $bodyClass = $hasSidenav
         <?= $this->render('_sidebar') ?>
     <?php endif; ?>
 
-    <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg">
+    <main class="main-content admin-main-shell position-relative max-height-vh-100 h-100">
         <?php if (!$isGuest): ?>
             <header class="admin-topbar">
-                <div class="admin-topbar-bar">
+                <div class="admin-topbar-bar admin-ui-card">
                     <?php if ($hasSidenav): ?>
                         <button type="button" class="admin-menu-toggle" id="iconNavbarSidenav" aria-label="Открыть меню">
                             <i class="material-symbols-rounded">menu</i>
@@ -62,14 +62,16 @@ $bodyClass = $hasSidenav
 
             <?php if (!$isFullWidth): ?>
                 <nav class="admin-breadcrumbs" aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item">
-                            <a href="<?= Yii::getAlias('@web/admin') ?>">Админ-панель</a>
-                        </li>
-                        <li class="breadcrumb-item active" aria-current="page">
-                            <?= Html::encode($this->title) ?>
-                        </li>
-                    </ol>
+                    <div class="admin-breadcrumbs__inner admin-ui-card admin-ui-card--flat">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="<?= Yii::getAlias('@web/admin') ?>">Админ-панель</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                <?= Html::encode($this->title) ?>
+                            </li>
+                        </ol>
+                    </div>
                 </nav>
             <?php endif; ?>
         <?php endif; ?>
@@ -77,9 +79,11 @@ $bodyClass = $hasSidenav
         <?php if ($isFullWidth): ?>
             <?= $content ?>
         <?php else: ?>
-            <div class="container-fluid py-4">
-                <?= Alert::widget() ?>
-                <?= $content ?>
+            <div class="container-fluid admin-main-container">
+                <div class="admin-content-card admin-ui-card" aria-label="Содержимое страницы">
+                    <?= Alert::widget() ?>
+                    <?= $content ?>
+                </div>
             </div>
         <?php endif; ?>
     </main>

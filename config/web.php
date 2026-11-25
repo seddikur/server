@@ -158,6 +158,13 @@ $config = [
 
 if (YII_ENV_DEV) {
     // configuration adjustments for 'dev' environment
+    $config['components']['assetManager'] = [
+        'class' => \yii\web\AssetManager::class,
+        // Симлинк на sourcePath: новые файлы в бандле (например admin-colors.css) без ручной очистки web/assets
+        'linkAssets' => true,
+        'appendTimestamp' => true,
+    ];
+
     $config['bootstrap'][] = 'debug';
     $config['modules']['debug'] = [
         'class' => \yii\debug\Module::class,

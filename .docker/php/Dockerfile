@@ -2,17 +2,37 @@ FROM php:8.2-fpm
 
 # Все build + runtime зависимости в одном слое, ничего не purge'им,
 # чтобы gd.so и imagick.so не потеряли libpng16 / libMagickWand в рантайме
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        zlib1g-dev \
-        libzip-dev \
-        unzip \
-        git \
-        curl \
-        libfreetype6-dev \
-        libjpeg-dev \
-        libpng-dev \
-        libmagickwand-dev \
-        libmagickcore-dev \
+RUN set -ex; \
+    for i in 1 2 3; do \
+        if apt-get update && apt-get install -y --no-install-recommends \
+            zlib1g-dev \
+            libzip-dev \
+            unzip \
+            git \
+            curl \
+            libfreetype6-dev \
+            libjpeg-dev \
+            libpng-dev \
+            libmagickwand-dev \
+            libmagickcore-dev; then \
+            break; \
+        else \
+            echo "Attempt $i failed, retrying..."; \
+            sleep 5; \
+        fi; \
+    done \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install libwebp-dev separately with retry
+RUN set -ex; \
+    for i in 1 2 3; do \
+        if apt-get update && apt-get install -y --no-install-recommends libwebp-dev; then \
+            break; \
+        else \
+            echo "Attempt $i failed, retrying..."; \
+            sleep 5; \
+        fi; \
+    done \
     && rm -rf /var/lib/apt/lists/*
 
 # PHP расширения
