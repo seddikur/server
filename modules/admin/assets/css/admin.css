@@ -400,10 +400,9 @@
     border-color: var(--admin-color-border);
 }
 
-/* Бейдж и legacy Material-классы — плоский цвет без градиента */
+/* Legacy Material-кнопки/бейджи (только btn/badge, не маски и шапки карточек) */
 .admin-layout .badge.bg-gradient-dark,
-.admin-layout .btn.bg-gradient-dark,
-.admin-layout .bg-gradient-dark {
+.admin-layout .btn.bg-gradient-dark {
     background-image: none !important;
     background-color: var(--admin-color-primary) !important;
     color: var(--admin-color-btn-primary-text) !important;
@@ -414,6 +413,77 @@
 .admin-layout .btn.bg-gradient-dark:focus {
     background-color: var(--admin-color-primary-hover) !important;
     opacity: 1;
+}
+
+/* Страница входа — Clear Card-Based */
+.admin-login-page {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.admin-login-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .45);
+    pointer-events: none;
+}
+
+.admin-login-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 22rem;
+}
+
+.admin-login-card {
+    padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.admin-login-card__title {
+    margin: 0 0 .25rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--admin-color-text-strong);
+    text-align: center;
+}
+
+.admin-login-card__lead {
+    margin: 0 0 1.25rem;
+    font-size: .875rem;
+    color: var(--admin-color-text);
+    text-align: center;
+}
+
+.admin-login-card .form-label {
+    font-weight: 600;
+    color: var(--admin-color-text-strong);
+}
+
+.admin-login-card .form-control {
+    border-color: var(--admin-color-border);
+    border-radius: var(--admin-radius-nav);
+}
+
+.admin-login-card .form-control:focus {
+    border-color: var(--admin-color-primary);
+    box-shadow: 0 0 0 .2rem var(--admin-color-focus-ring);
+}
+
+.admin-login-footer {
+    margin: 1rem 0 0;
+    font-size: .75rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, .92);
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
 }
 
 /* Дашборд: карточки-разделы */
