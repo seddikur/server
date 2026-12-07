@@ -11,8 +11,8 @@ use yii\bootstrap5\Html;
 $this->title = 'Вход в аккаунт';
 $this->params['breadcrumbs'][] = $this->title;
 $this->params['fullWidth'] = true;
-$this->params['meta_description'] = 'Вход в личный кабинет по номеру телефона.';
-$this->params['meta_keywords'] = 'вход, логин, телефон, авторизация';
+$this->params['meta_description'] = 'Вход в личный кабинет по логину.';
+$this->params['meta_keywords'] = 'вход, логин, авторизация, учетная запись';
 ?>
 <div class="page-header d-flex flex-column min-vh-100 position-relative"
      style="background-image: url('<?= Yii::getAlias('@web/images/layouts/mountain-field-clouds-sky.jpeg') ?>');">
@@ -43,11 +43,11 @@ $this->params['meta_keywords'] = 'вход, логин, телефон, авто
                         <?= $form->field($model, 'username')
                             ->textInput([
                                 'autofocus' => true,
-                                'autocomplete' => 'tel',
-                                'inputmode' => 'tel',
-                                'type' => 'tel',
+                                'autocomplete' => 'username',
+                                'inputmode' => 'text',
+                                'type' => 'text',
                             ])
-                            ->label('Телефон') ?>
+                            ->label('Логин') ?>
 
                         <?= $form->field($model, 'password')
                             ->passwordInput(['autocomplete' => 'current-password'])
@@ -100,3 +100,4 @@ $this->params['meta_keywords'] = 'вход, логин, телефон, авто
         </div>
     </footer>
 </div>
+

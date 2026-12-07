@@ -26,13 +26,16 @@ use yii\web\IdentityInterface;
  */
 class User extends ActiveRecord implements IdentityInterface
 {
-    public const STATUS_DELETED = 0;
+    public const STATUS_DELETED  = 0;
     public const STATUS_INACTIVE = 9;
-    public const STATUS_ACTIVE = 10;
-    public const STATUS_PENDING = 11;
+    public const STATUS_ACTIVE   = 10;
+    public const STATUS_PENDING  = 11;
 
     /** @var string|null Виртуальное поле для формы создания */
     public $password;
+
+    /** @var string|null Виртуальное поле логина */
+    public $username;
 
     public static function tableName(): string
     {
@@ -46,69 +49,68 @@ class User extends ActiveRecord implements IdentityInterface
         ];
     }
 
-    public function beforeSave($insert): bool
-    {
-        if (!parent::beforeSave($insert)) {
-            return false;
-        }
-
-        if ($insert && ($this->auth_key === null || $this->auth_key === '')) {
-            $this->generateAuthKey();
-        }
-
-        if (is_string($this->password) && $this->password !== '') {
-            $this->setPassword($this->password);
-            $this->password = null;
-        }
-
-        return true;
-    }
-
     public function rules(): array
     {
         return [
-            [['phone'], 'required'],
-            [['first_name', 'last_name'], 'string', 'max' => 64],
-            [['email'], 'string', 'max' => 128],
+            [['email', 'password', 'username'], 'required'],
+            [['first_name', 'last_name', 'email', 'phone', 'auth_key'], 'string'],
+            [['password'], 'string', 'min' => 6],
+            [['password_hash', 'auth_key'], 'safe'],
+            [['status', 'created_at', 'updated_at'], 'integer'],
+            [['first_name', 'last_name', 'email', 'phone'], 'filter', 'filter' => 'trim'],
             [['email'], 'email'],
-            [['phone'], 'string', 'max' => 32],
-            [['email', 'phone'], 'unique'],
-            [['status'], 'integer'],
-            ['status', 'default', 'value' => self::STATUS_PENDING],
-            ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_DELETED, self::STATUS_PENDING]],
-            ['password_hash', 'safe'],
-            ['password', 'string', 'min' => 6],
-            ['password', 'required', 'on' => 'create'],
+            [['status'], 'in', 'range' => [
+                self::STATUS_DELETED,
+                self::STATUS_INACTIVE,
+                self::STATUS_ACTIVE,
+                self::STATUS_PENDING,
+            ]],
         ];
     }
 
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'phone' => 'Телефон',
-            'email' => 'Email',
-            'first_name' => 'Имя',
-            'last_name' => 'Фамилия',
-            'password' => 'Пароль',
-            'status' => 'Статус',
-            'created_at' => 'Создан',
-            'updated_at' => 'Обновлён',
+            'id'            => 'ID',
+            'first_name'    => 'Имя',
+            'last_name'     => 'Фамилия',
+            'username'      => 'Логин',
+            'email'         => 'Email',
+            'phone'         => 'Телефон',
+            'password'      => 'Пароль',
+            'password_hash' => 'Пароль',
+            'auth_key'      => 'Auth Key',
+            'status'        => 'Статус',
+            'created_at'    => 'Дата создания',
+            'updated_at'    => 'Дата обновления',
         ];
     }
 
     public function scenarios(): array
     {
-        $scenarios = parent::scenarios();
-        $scenarios['create'] = $scenarios[self::SCENARIO_DEFAULT];
-
-        return $scenarios;
+        return [
+            'default' => [
+                'first_name',
+                'last_name',
+                'username',
+                'email',
+                'password',
+                'status',
+                'created_at',
+                'updated_at',
+            ],
+            'registration' => ['username', 'email', 'password', 'auth_key'],
+        ];
     }
+
+    // ---------------------------------------------------------------------
+    // IdentityInterface
+    // ---------------------------------------------------------------------
 
     public static function findIdentity($id): ?IdentityInterface
     {
         return static::findOne([
-            'id' => $id,
+            'id'     => $id,
             'status' => [self::STATUS_ACTIVE, self::STATUS_PENDING],
         ]);
     }
@@ -118,19 +120,9 @@ class User extends ActiveRecord implements IdentityInterface
         throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
     }
 
-    public static function findByUsername(string $username): ?self
+    public function getId(): int
     {
-        return static::findOne(['phone' => $username]);
-    }
-
-    public static function findByPhone(string $phone): ?self
-    {
-        return static::findOne(['phone' => $phone]);
-    }
-
-    public function getId()
-    {
-        return $this->getPrimaryKey();
+        return $this->id;
     }
 
     public function getAuthKey(): ?string
@@ -143,39 +135,94 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->getAuthKey() === $authKey;
     }
 
-    public function validatePassword(string $password): bool
+    // ---------------------------------------------------------------------
+    // Поиск
+    // ---------------------------------------------------------------------
+
+    public function getIdentity(): ?self
     {
-        if ($this->password_hash === null || $this->password_hash === '') {
+        return static::findOne(['id' => $this->id]);
+    }
+
+    public function findByPhone(string $phone): ?self
+    {
+        return static::findOne(['phone' => $phone]);
+    }
+
+    public function findByEmail(string $email): ?self
+    {
+        return static::findOne(['email' => $email]);
+    }
+
+    // ---------------------------------------------------------------------
+    // Хуки жизненного цикла
+    // ---------------------------------------------------------------------
+
+    public function beforeSave($insert): bool
+    {
+        if (!parent::beforeSave($insert)) {
             return false;
         }
 
-        return Yii::$app->security->validatePassword($password, $this->password_hash);
+        if ($insert) {
+            $this->auth_key = Yii::$app->security->generateRandomString(32);
+        }
+
+        if (!empty($this->password)) {
+            $this->password_hash = Yii::$app->security->generatePasswordHash($this->password);
+        }
+
+        return true;
     }
 
-    public function setPassword(string $password): void
-    {
-        $this->password_hash = Yii::$app->security->generatePasswordHash($password);
-    }
+    public static function findByUsername(string $username): ?self
+{
+    return static::findOne(['username' => $username]);
+}
 
-    public function generateAuthKey(): void
-    {
-        $this->auth_key = Yii::$app->security->generateRandomString();
-    }
+/**
+ * Проверяет, соответствует ли переданный пароль хэшу в password_hash.
+ */
+public function validatePassword(string $password): bool
+{
+    return Yii::$app->security->validatePassword($password, $this->password_hash);
+}
 
-    public function getFullName(): string
-    {
-        $name = trim((string) $this->first_name . ' ' . (string) $this->last_name);
+/**
+ * Устанавливает пароль (хэширует в password_hash).
+ * Используется, если хотите задавать пароль через сеттер, а не через
+ * beforeSave().
+ */
+public function setPassword(string $password): void
+{
+    $this->password_hash = Yii::$app->security->generatePasswordHash($password);
+}
 
-        return $name !== '' ? $name : (string) ($this->phone ?: '');
-    }
+public function getFullName(): string
+{
+    $parts = array_filter([
+        $this->first_name,
+        $this->last_name,
+    ], static fn($v) => $v !== null && $v !== '');
 
-    public function isAdmin(): bool
-    {
-        return Yii::$app->authManager->checkAccess($this->id, 'admin');
-    }
+    return $parts ? implode(' ', $parts) : ($this->username ?? '');
+}
 
-    public function isManager(): bool
+    /**
+     * «Мягкое» удаление: помечаем статус, но запись не удаляем физически.
+     * Если нужен реальный DELETE — используйте delete() с кастомной логикой
+     * или SoftDeleteBehavior. Стандартный beforeDelete() возвращать
+     * изменённый статус не должен.
+     */
+    public function beforeDelete(): bool
     {
-        return Yii::$app->authManager->checkAccess($this->id, 'manager');
+        if ($this->status === self::STATUS_DELETED) {
+            return false;
+        }
+
+        $this->status = self::STATUS_DELETED;
+        $this->save(false);
+
+        return false; // не удаляем физически
     }
 }

@@ -46,12 +46,7 @@ URL: http://localhost:8080/admin/login
 
 Создаются командой `php yii user/init` (после `php yii rbac/init`).
 
-**Вход на сайте — только по телефону** (поле «Телефон» на `/login`). Email в таблице ниже — справочно, для входа не используется. Допустимы варианты вроде `89999999998` — номер приводится к `+7…`.
-
-| Телефон (логин) | Email | Пароль | Роль RBAC |
-|-----------------|-------|--------|-----------|
-| `+79999999998` | `manager@example.com` | `manager` | moder |
-| `+79999999997` | `user@example.com` | `user123` | user |
+omrga\ secret
 
 - Вход: http://localhost:8080/login  
 - После входа: http://localhost:8080/chat (AI-чат)

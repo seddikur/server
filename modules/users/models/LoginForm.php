@@ -9,7 +9,7 @@ use yii\base\Model;
 use yii\base\Security;
 
 /**
- * Форма входа на сайт (логин — телефон).
+ * Форма входа на сайт (логин — email или логин).
  *
  * @property User|null $user
  */
@@ -44,7 +44,7 @@ class LoginForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'username' => 'Телефон',
+            'username' => 'Логин',
             'password' => 'Пароль',
             'rememberMe' => 'Запомнить меня',
         ];
@@ -58,7 +58,6 @@ class LoginForm extends Model
             $this->addError($attribute, 'Incorrect username or password.');
         }
     }
-
     public function login(): bool
     {
         if (!$this->validate()) {
@@ -71,28 +70,14 @@ class LoginForm extends Model
     public function getUser(): ?User
     {
         if ($this->_user === null) {
-            $this->_user = User::findByPhone($this->normalizePhone($this->username));
+            $this->_user = User::findByUsername($this->username);
         }
 
         return $this->_user;
     }
 
-    private function normalizePhone(string $phone): string
-    {
-        $digits = preg_replace('/\D+/', '', $phone) ?? '';
-
-        if ($digits === '') {
-            return '';
-        }
-
-        if ($digits[0] === '8' || $digits[0] === '9') {
-            $digits = '7' . substr($digits, 1);
-        }
-
-        if ($digits[0] !== '7') {
-            $digits = '7' . $digits;
-        }
-
-        return '+' . $digits;
-    }
 }
+
+
+
+

@@ -42,6 +42,16 @@ $config = [
     ],
     'params' => $params,
     'controllerMap' => [
+
+    // ДОБАВЛЯЕМ МАППИНГ ДЛЯ МИГРАЦИЙ
+        'migrate' => [
+            'class' => \yii\console\controllers\MigrateController::class,
+            'migrationPath' => [
+                '@app/migrations',
+                '@app/modules/users/migrations', // миграции модуля users
+                // сюда можно добавить пути других модулей, если нужно
+            ],
+        ],
         'user' => \app\modules\users\commands\UserController::class,
     ],
 ];
